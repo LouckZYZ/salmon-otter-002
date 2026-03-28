@@ -475,7 +475,10 @@ export default function StrategiesPage() {
     }
     return "plaza";
   });
+<<<<<<< HEAD
   const [aiDraft, setAiDraft] = useState<AIStrategyDraft | null>(null);
+=======
+>>>>>>> 92d03c0247825e791d6395089a952a8c9d6f8bb8
   const [categoryTab, setCategoryTab] = useState<string>("official");
   const [search, setSearch] = useState("");
     const [showFavOnly, setShowFavOnly] = useState(false);
@@ -975,11 +978,15 @@ export default function StrategiesPage() {
               {activeNav === "ai" && (
                 <SmartAnalysisSection
                   onGoBacktest={() => setActiveNav("backtest")}
+<<<<<<< HEAD
                   onGoCreate={(draft) => {
                     setAiDraft(draft);
                     setEditingStrategy(null);
                     setActiveNav("create");
                   }}
+=======
+                  onGoCreate={() => setActiveNav("create")}
+>>>>>>> 92d03c0247825e791d6395089a952a8c9d6f8bb8
                   onGoQuant={() => {
                     // Navigate to quant-trading page
                     window.location.href = "/quant-trading";
@@ -1118,7 +1125,11 @@ export default function StrategiesPage() {
             )}
 
             {activeNav === "tutorial" && <TutorialSection />}
+<<<<<<< HEAD
             {activeNav === "create" && <CreateStrategySection initialDraft={aiDraft} editingStrategy={editingStrategy} onSaved={() => { setEditingStrategy(null); setAiDraft(null); loadMyStrategies(); }} onCancelEdit={() => { setEditingStrategy(null); setAiDraft(null); }} />}
+=======
+            {activeNav === "create" && <CreateStrategySection editingStrategy={editingStrategy} onSaved={() => { setEditingStrategy(null); loadMyStrategies(); }} onCancelEdit={() => setEditingStrategy(null)} />}
+>>>>>>> 92d03c0247825e791d6395089a952a8c9d6f8bb8
             {activeNav === "backtest" && <BacktestReplaySection extraStrategies={allStrategies} favoriteIds={favoriteIds} dbStrategies={myStrategies} marketDbStrategies={marketStrategies} />}
           </div>
         </div>
@@ -1242,6 +1253,7 @@ interface AnalysisResult {
   summary: string;
 }
 
+<<<<<<< HEAD
 interface AIStrategyDraft {
   name: string;
   description: string;
@@ -1251,6 +1263,8 @@ interface AIStrategyDraft {
   symbol: string;
 }
 
+=======
+>>>>>>> 92d03c0247825e791d6395089a952a8c9d6f8bb8
 const SMART_ANALYSIS_STRATEGIES = [
   { id: "supertrend_rsi", name: "SuperTrend+RSI共振", conditions: { trend: ["strong_up", "up", "strong_down", "down"], volatility: ["medium", "high"], momentum: ["positive", "negative"] } },
   { id: "boll_break", name: "布林带均值回归", conditions: { trend: ["sideways"], volatility: ["medium"], momentum: ["neutral"] } },
@@ -1267,11 +1281,19 @@ function selectBestStrategy(analysis: Omit<AnalysisResult, "recommendedStrategy"
   // Score each strategy based on how well it matches current conditions
   const scores = SMART_ANALYSIS_STRATEGIES.map(s => {
     let score = 0;
+<<<<<<< HEAD
     const c = s.conditions;
     if (c.trend?.includes(analysis.trend)) score += 3;
     if (c.volatility?.includes(analysis.volatility)) score += 2;
     if (c.momentum?.includes(analysis.momentum)) score += 2;
     if (c.volume?.includes(analysis.volume)) score += 2;
+=======
+    const c = s.conditions as Record<string, string[]>;
+    if (c.trend && c.trend.includes(analysis.trend)) score += 3;
+    if (c.volatility && c.volatility.includes(analysis.volatility)) score += 2;
+    if (c.momentum && c.momentum.includes(analysis.momentum)) score += 2;
+    if (c.volume && c.volume.includes(analysis.volume)) score += 2;
+>>>>>>> 92d03c0247825e791d6395089a952a8c9d6f8bb8
     return { ...s, score };
   });
   scores.sort((a, b) => b.score - a.score);
@@ -1351,6 +1373,7 @@ function timeframeToPeriod(tf: string): string {
   return m[tf] || "20";
 }
 
+<<<<<<< HEAD
 function timeframeLabel(tf: string): string {
   return ({ "15m": "15分钟", "30m": "30分钟", "1h": "1小时", "4h": "4小时", "1d": "1天", "1w": "1周" } as Record<string, string>)[tf] || tf;
 }
@@ -1385,6 +1408,11 @@ function buildAIDraft(result: AnalysisResult, strategyConfig: GeneratedStrategyC
 function SmartAnalysisSection({ onGoBacktest, onGoCreate, onGoQuant }: {
   onGoBacktest: () => void;
   onGoCreate: (draft: AIStrategyDraft) => void;
+=======
+function SmartAnalysisSection({ onGoBacktest, onGoCreate, onGoQuant }: {
+  onGoBacktest: () => void;
+  onGoCreate: () => void;
+>>>>>>> 92d03c0247825e791d6395089a952a8c9d6f8bb8
   onGoQuant: () => void;
   allStrategies: Strategy[];
 }) {
@@ -1397,6 +1425,7 @@ function SmartAnalysisSection({ onGoBacktest, onGoCreate, onGoQuant }: {
   const [symbolList, setSymbolList] = useState<{ symbol: string; baseAsset?: string }[]>([]);
   const [showDropdown, setShowDropdown] = useState(false);
   const [symbolLoading, setSymbolLoading] = useState(false);
+<<<<<<< HEAD
   const [symbolOffset, setSymbolOffset] = useState(0);
   const [symbolHasMore, setSymbolHasMore] = useState(false);
   const dropdownRef = useRef<HTMLDivElement>(null);
@@ -1431,6 +1460,19 @@ function SmartAnalysisSection({ onGoBacktest, onGoCreate, onGoQuant }: {
     }, query ? 250 : 0);
     return () => clearTimeout(timer);
   }, [symbolInput, symbol, fetchSymbols]);
+=======
+  const dropdownRef = useRef<HTMLDivElement>(null);
+
+  // Load symbols
+  useEffect(() => {
+    setSymbolLoading(true);
+    fetch("/api/exchange/market/symbols?exchange=binance&marketType=linear")
+      .then(r => r.json())
+      .then(d => { if (d.data) setSymbolList(d.data.map((s: { symbol: string; baseAsset?: string }) => ({ symbol: s.symbol, baseAsset: s.baseAsset }))); })
+      .catch(() => {})
+      .finally(() => setSymbolLoading(false));
+  }, []);
+>>>>>>> 92d03c0247825e791d6395089a952a8c9d6f8bb8
 
   // Click outside closes dropdown
   useEffect(() => {
@@ -1441,8 +1483,16 @@ function SmartAnalysisSection({ onGoBacktest, onGoCreate, onGoQuant }: {
     return () => document.removeEventListener("mousedown", handler);
   }, []);
 
+<<<<<<< HEAD
   const query = symbolInput.toUpperCase().replace("/USDT", "").replace("/", "").trim();
   const filteredSymbols = symbolList;
+=======
+  // Filter: search query against symbol list (no artificial limit when typing)
+  const query = symbolInput.toUpperCase().replace("/USDT", "").replace("/", "").trim();
+  const filteredSymbols = query.length > 0
+    ? symbolList.filter(s => s.symbol.toUpperCase().replace("USDT", "").includes(query)).slice(0, 80)
+    : symbolList.slice(0, 60);
+>>>>>>> 92d03c0247825e791d6395089a952a8c9d6f8bb8
 
   // Convert stored symbol (e.g. BTCUSDT) to display format (BTC/USDT)
   const toDisplay = (s: string) => s.endsWith("USDT") ? s.replace("USDT", "/USDT") : s;
@@ -1655,9 +1705,14 @@ function SmartAnalysisSection({ onGoBacktest, onGoCreate, onGoQuant }: {
                       <div className="text-center py-4 text-xs text-muted-foreground">无匹配合约</div>
                     ) : (
                       <>
+<<<<<<< HEAD
                         <div className="px-3 pt-2 pb-1 text-[10px] text-muted-foreground border-b border-border/50 flex items-center justify-between gap-2">
                           <span>当前加载 {filteredSymbols.length} 个合约 {query ? `· 搜索 "${query}"` : "· 合约列表"}</span>
                           {symbolHasMore && <span className="text-primary">可继续加载更多</span>}
+=======
+                        <div className="px-3 pt-2 pb-1 text-[10px] text-muted-foreground border-b border-border/50">
+                          共 {filteredSymbols.length} 个合约 {query ? `· 搜索 "${query}"` : "· 显示前60个"}
+>>>>>>> 92d03c0247825e791d6395089a952a8c9d6f8bb8
                         </div>
                         <div className="grid grid-cols-4 p-2 gap-1">
                           {filteredSymbols.map(s => {
@@ -1679,6 +1734,7 @@ function SmartAnalysisSection({ onGoBacktest, onGoCreate, onGoQuant }: {
                             );
                           })}
                         </div>
+<<<<<<< HEAD
                         {symbolHasMore && (
                           <div className="p-2 border-t border-border/50">
                             <button
@@ -1690,6 +1746,8 @@ function SmartAnalysisSection({ onGoBacktest, onGoCreate, onGoQuant }: {
                             </button>
                           </div>
                         )}
+=======
+>>>>>>> 92d03c0247825e791d6395089a952a8c9d6f8bb8
                       </>
                     )}
                   </div>
@@ -1844,12 +1902,18 @@ function SmartAnalysisSection({ onGoBacktest, onGoCreate, onGoQuant }: {
                 className="flex-1 flex items-center justify-center gap-2 py-2.5 rounded-xl border border-primary/30 text-primary text-sm font-medium hover:bg-primary/5 transition-all">
                 <Zap className="w-4 h-4" /> 量化自动交易
               </button>
+<<<<<<< HEAD
                 <button onClick={() => {
                   if (!result || !strategyConfig) return;
                   onGoCreate(buildAIDraft(result, strategyConfig));
                 }}
                   className="flex-1 flex items-center justify-center gap-2 py-2.5 rounded-xl border border-border text-muted-foreground text-sm font-medium hover:text-foreground hover:border-foreground/30 transition-all">
                   <Settings className="w-4 h-4" /> 生成专属策略草案
+=======
+                <button onClick={onGoCreate}
+                  className="flex-1 flex items-center justify-center gap-2 py-2.5 rounded-xl border border-border text-muted-foreground text-sm font-medium hover:text-foreground hover:border-foreground/30 transition-all">
+                  <Settings className="w-4 h-4" /> 定制策略参数
+>>>>>>> 92d03c0247825e791d6395089a952a8c9d6f8bb8
                 </button>
               </div>
             </div>
@@ -2017,6 +2081,7 @@ function TutorialSection() {
 /* ═══════════════════════════════════════════
    Create Strategy Section (4 modes)
    ═══════════════════════════════════════════ */
+<<<<<<< HEAD
 function CreateStrategySection({ initialDraft, editingStrategy, onSaved, onCancelEdit }: { initialDraft?: AIStrategyDraft | null; editingStrategy?: DbStrategy | null; onSaved?: () => void; onCancelEdit?: () => void }) {
   const authHeaders = useAuthHeaders();
   const isEditing = !!editingStrategy;
@@ -2027,6 +2092,16 @@ function CreateStrategySection({ initialDraft, editingStrategy, onSaved, onCance
   const [name, setName] = useState(editingStrategy?.name || initialDraft?.name || "");
   const [description, setDescription] = useState(editingStrategy?.description || initialDraft?.description || "");
   const [pair, setPair] = useState(editingStrategy?.symbol || initialDraft?.symbol || "BTC/USDT");
+=======
+function CreateStrategySection({ editingStrategy, onSaved, onCancelEdit }: { editingStrategy?: DbStrategy | null; onSaved?: () => void; onCancelEdit?: () => void }) {
+  const isEditing = !!editingStrategy;
+  const [saving, setSaving] = useState(false);
+  const [createMode, setCreateMode] = useState<"indicator" | "pattern" | "ai" | "code">(
+    (editingStrategy?.strategy_type as "indicator" | "pattern" | "ai" | "code") || "indicator"
+  );
+  const [name, setName] = useState(editingStrategy?.name || "");
+  const [pair, setPair] = useState(editingStrategy?.symbol || "BTC/USDT");
+>>>>>>> 92d03c0247825e791d6395089a952a8c9d6f8bb8
   const [period, setPeriod] = useState(() => {
     // Reverse map timeframe to display name
     const tfMap: Record<string, string> = { "1m": "1分钟", "5m": "5分钟", "15m": "15分钟", "30m": "30分钟", "1h": "1小时", "4h": "4小时", "1d": "1天" };
@@ -2058,13 +2133,20 @@ function CreateStrategySection({ initialDraft, editingStrategy, onSaved, onCance
       const [enablePricing, setEnablePricing] = useState(editingStrategy?.is_for_sale || false);
       const [strategyPrice, setStrategyPrice] = useState(editingStrategy?.price?.toString() || "10");
       const [paymentAccount, setPaymentAccount] = useState("");
+<<<<<<< HEAD
       const [aiPrompt, setAiPrompt] = useState(initialDraft?.aiPrompt || "");
     const [aiGenerating, setAiGenerating] = useState(false);
     const [aiResult, setAiResult] = useState(initialDraft?.description || "");
+=======
+      const [aiPrompt, setAiPrompt] = useState("");
+    const [aiGenerating, setAiGenerating] = useState(false);
+    const [aiResult, setAiResult] = useState("");
+>>>>>>> 92d03c0247825e791d6395089a952a8c9d6f8bb8
     const [showDrawCanvas, setShowDrawCanvas] = useState(false);
     const [drawnPatterns, setDrawnPatterns] = useState<DrawnPattern[]>([
       { id: "dp1", name: "我的双底形态", type: "bullish", candles: [{ o: 100, h: 105, l: 90, c: 92 }, { o: 92, h: 96, l: 88, c: 95 }, { o: 95, h: 102, l: 93, c: 101 }], createdAt: "2026-02-08" },
     ]);
+<<<<<<< HEAD
   const [codeContent, setCodeContent] = useState(editingStrategy?.code || initialDraft?.code || `# 在此编写您的策略代码\n# 支持 Python / PineScript / JavaScript\n\ndef initialize(context):\n    context.symbol = "BTC/USDT"\n    context.fast_period = 10\n    context.slow_period = 30\n\ndef handle_data(context, data):\n    fast_ma = data.ma(context.fast_period)\n    slow_ma = data.ma(context.slow_period)\n    \n    if fast_ma > slow_ma:\n        order_long(context.symbol)\n    elif fast_ma < slow_ma:\n        order_short(context.symbol)\n`);
 
   useEffect(() => {
@@ -2078,6 +2160,9 @@ function CreateStrategySection({ initialDraft, editingStrategy, onSaved, onCance
     setAiResult(initialDraft.description);
     setCodeContent(initialDraft.code);
   }, [initialDraft, isEditing]);
+=======
+  const [codeContent, setCodeContent] = useState(editingStrategy?.code || `# 在此编写您的策略代码\n# 支持 Python / PineScript / JavaScript\n\ndef initialize(context):\n    context.symbol = "BTC/USDT"\n    context.fast_period = 10\n    context.slow_period = 30\n\ndef handle_data(context, data):\n    fast_ma = data.ma(context.fast_period)\n    slow_ma = data.ma(context.slow_period)\n    \n    if fast_ma > slow_ma:\n        order_long(context.symbol)\n    elif fast_ma < slow_ma:\n        order_short(context.symbol)\n`);
+>>>>>>> 92d03c0247825e791d6395089a952a8c9d6f8bb8
 
   const addIndicatorRule = (indId: string) => {
     const ind = INDICATORS.find((i) => i.id === indId);
@@ -2772,10 +2857,16 @@ function CreateStrategySection({ initialDraft, editingStrategy, onSaved, onCance
       try {
         const payload = {
           name: name.trim(),
+<<<<<<< HEAD
           description: description.trim(),
           code,
           language: "python",
           symbol: pair,
+=======
+          code,
+          language: "python",
+          symbol: "",
+>>>>>>> 92d03c0247825e791d6395089a952a8c9d6f8bb8
           timeframe: TIMEFRAME_MAP[period] || "15m",
           strategy_type: createMode,
           is_public: true,
@@ -2852,11 +2943,16 @@ function CreateStrategySection({ initialDraft, editingStrategy, onSaved, onCance
       </div>
 
         {/* Basic info - 合约在运行/回测时选择 */}
+<<<<<<< HEAD
         <div className="grid grid-cols-3 gap-4 mb-4">
+=======
+        <div className="grid grid-cols-3 gap-4 mb-6">
+>>>>>>> 92d03c0247825e791d6395089a952a8c9d6f8bb8
           <div><label className="text-xs text-muted-foreground block mb-1.5">策略名称</label><input type="text" value={name} onChange={(e) => setName(e.target.value)} placeholder="例: 我的均线策略" className="w-full h-10 px-3 rounded-lg bg-secondary border border-border text-sm" /></div>
           <div><label className="text-xs text-muted-foreground block mb-1.5">K线周期</label><select value={period} onChange={(e) => setPeriod(e.target.value)} className="w-full h-10 px-3 rounded-lg bg-secondary border border-border text-sm">{["1分钟", "5分钟", "15分钟", "30分钟", "1小时", "4小时", "1天"].map((p) => <option key={p}>{p}</option>)}</select></div>
           <div><label className="text-xs text-muted-foreground block mb-1.5">投入比例 (%)</label><input type="number" value={positionSize} onChange={(e) => setPositionSize(e.target.value)} className="w-full h-10 px-3 rounded-lg bg-secondary border border-border text-sm" /></div>
         </div>
+<<<<<<< HEAD
         <div className="mb-4">
           <label className="text-xs text-muted-foreground block mb-1.5">策略描述</label>
           <textarea
@@ -2867,6 +2963,9 @@ function CreateStrategySection({ initialDraft, editingStrategy, onSaved, onCance
           />
         </div>
           <p className="text-[11px] text-muted-foreground/60 -mt-2 mb-4 flex items-center gap-1"><AlertTriangle className="w-3 h-3" /> 合约选择将在运行策略或回测时进行配置，当前草案默认绑定 {pair}</p>
+=======
+          <p className="text-[11px] text-muted-foreground/60 -mt-4 mb-4 flex items-center gap-1"><AlertTriangle className="w-3 h-3" /> 合约选择将在运行策略或回测时进行配置</p>
+>>>>>>> 92d03c0247825e791d6395089a952a8c9d6f8bb8
 
           {/* 发布与定价 */}
           <div className="mb-6 p-4 rounded-xl border border-border bg-card">
@@ -5252,7 +5351,11 @@ function BacktestReplaySection({ extraStrategies, favoriteIds, dbStrategies, mar
             if ('isCodeStrategy' in s && s.isCodeStrategy && 'dbId' in s) {
               setCodeLoading(true);
               try {
+<<<<<<< HEAD
                 const res = await fetch(`/api/strategies?id=${s.dbId}`);
+=======
+                const res = await fetch(`/api/strategies?id=${s.dbId}`, { headers: authHeaders() });
+>>>>>>> 92d03c0247825e791d6395089a952a8c9d6f8bb8
                 if (res.ok) {
                   const data = await res.json();
                     if (data.code) {
