@@ -1,0 +1,162 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-profit: var(--profit);
+  --color-loss: var(--loss);
+}
+
+:root {
+  --radius: 0.625rem;
+  --background: #0b0e11;
+  --foreground: #eaecef;
+  --card: #1e2329;
+  --card-foreground: #eaecef;
+  --popover: #1e2329;
+  --popover-foreground: #eaecef;
+  --primary: #f0b90b;
+  --primary-foreground: #0b0e11;
+  --secondary: #2b3139;
+  --secondary-foreground: #eaecef;
+  --muted: #1e2329;
+  --muted-foreground: #848e9c;
+  --accent: #2b3139;
+  --accent-foreground: #eaecef;
+  --destructive: #f6465d;
+  --border: #2b3139;
+  --input: #2b3139;
+  --ring: #f0b90b;
+  --chart-1: #f0b90b;
+  --chart-2: #0ecb81;
+  --chart-3: #f6465d;
+  --chart-4: #1e90ff;
+  --chart-5: #a855f7;
+  --sidebar: #161a1e;
+  --sidebar-foreground: #eaecef;
+  --sidebar-primary: #f0b90b;
+  --sidebar-primary-foreground: #0b0e11;
+  --sidebar-accent: #2b3139;
+  --sidebar-accent-foreground: #eaecef;
+  --sidebar-border: #2b3139;
+  --sidebar-ring: #f0b90b;
+  --profit: #0ecb81;
+  --loss: #f6465d;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #0b0e11;
+}
+::-webkit-scrollbar-thumb {
+  background: #2b3139;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #3b4149;
+}
+
+/* Custom utilities */
+.glass-card {
+  background: rgba(30, 35, 41, 0.8);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(43, 49, 57, 0.5);
+}
+
+.glow-primary {
+  box-shadow: 0 0 20px rgba(240, 185, 11, 0.15);
+}
+
+.text-profit {
+  color: #0ecb81;
+}
+
+.text-loss {
+  color: #f6465d;
+}
+
+/* Hide Next.js error overlay portal */
+nextjs-portal {
+  display: none !important;
+}
+
+/* Prevent accidental text selection on interactive elements */
+button, [role="button"], .glass-card, .select-none {
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+/* Allow text selection in inputs and text areas */
+input, textarea, pre, code, [contenteditable="true"] {
+  -webkit-user-select: text;
+  user-select: text;
+}
+
+/* Prevent swipe-back/forward navigation on the whole app */
+html, body {
+  overscroll-behavior-x: none;
+  -ms-scroll-chaining: none;
+}
+
+/* Prevent horizontal swipe gestures on interactive elements */
+input, textarea, select, .overflow-x-auto, .overflow-y-auto {
+  touch-action: pan-y pinch-zoom;
+  -ms-touch-action: pan-y pinch-zoom;
+  overscroll-behavior-x: none;
+}
+
+/* Prevent swipe-back on chart and order panels */
+[class*="flex-col"], [class*="overflow-hidden"] {
+  overscroll-behavior: contain;
+}
